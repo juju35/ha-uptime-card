@@ -1,5 +1,6 @@
 # ha-uptime-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-uptime-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-uptime-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-uptime-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-uptime-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-uptime-card)](https://github.com/juju35/ha-uptime-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-uptime-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-uptime-card/main/images/icon.svg" alt="Uptime Card" width="120"></p>
 
@@ -62,6 +64,7 @@ The Uptime Kuma *Tags*, *Uptime (1 day)* and Ping *Round trip time average* sens
 
 Home Assistant 2024.8 or later, with at least one of the [supported integrations](#supported-integrations) configured, or entities to list. The uptime bar and percentage read the recorder's history: an entity excluded from the recorder shows no bar.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -89,6 +92,7 @@ The resource is added as `/local/community/ha-uptime-card/uptime-card.js` (**Set
    - URL: `/local/uptime-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
