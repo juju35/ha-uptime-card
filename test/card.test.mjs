@@ -470,3 +470,45 @@ test("names: a display name by service key overrides the discovered one", () => 
   const card = newCard({ group_by: "none", names: { "binary_sensor.nas": "Storage box" } });
   assert.match(html(card), /class="svc-name">Storage box</);
 });
+
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...uc.STRINGS.fr };
+  for (const k of Object.keys(fr)) uc.STRINGS.fr[k] = uc.STRINGS.en[k];
+  try {
+    const ed = new uc.UptimeCardEditor();
+    const config = { language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "auto" }), uc.STRINGS.en.auto);
+    Object.assign(uc.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "auto" }), fr.auto);
+    const kept = form.schema;
+    ed.setConfig(config);
+    assert.equal(form.schema, kept, "set again only when it changes");
+  } finally {
+    Object.assign(uc.STRINGS.fr, fr);
+  }
+});
+
+test("charter: no filled button, service tiles with a 10 px radius", () => {
+  for (const Card of [uc.UptimeCard, uc.UptimeMiniCard]) {
+    const css = html(newCard({}, makeHass(), Card)).match(/<style>([\s\S]*?)<\/style>/)[1];
+    // Every rule that styles a button (outside of hover) leaves its face see-through.
+    for (const [, sel, body] of css.matchAll(/([^{}]*(?:button|\.btn|\.zoom)[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (!bg) continue;
+      // The mini card's detail button sits on the illustrated banner: its frosted face stays.
+      if (/\.banner/.test(sel) && /^rgba\(255,\s*255,\s*255,\s*\.\d+\)$/.test(bg[1].trim())) continue;
+      assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    if (Card === uc.UptimeCard) assert.match(css, /\.svc \{[^}]*border-radius: 10px/);
+  }
+});

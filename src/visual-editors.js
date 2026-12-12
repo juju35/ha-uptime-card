@@ -171,11 +171,15 @@ export class UptimeEditorBase extends HTMLElement {
       this._dataDeps = dataDeps;
       this._form.data = data;
     }
-    // The services found (the exclude list) and `collapsed: true` (no field) change the form too.
-    const deps = [lang(h, this._config), h.entities, this._config.collapsed === true, String(this._config.exclude ?? "")];
+    // The services found (the exclude list) and `collapsed: true` (no field) change the form too. The schema carries
+    // translated option labels: it is set again when they change too, e.g. once the language's translations have
+    // loaded after a first render in English, with a new label function so that the field names are translated again.
+    const schema = this._schema();
+    const deps = [lang(h, this._config), JSON.stringify(schema), this._config.collapsed === true, String(this._config.exclude ?? "")];
     if (!sameDeps(this._schemaDeps, deps)) {
       this._schemaDeps = deps;
-      this._form.schema = this._schema();
+      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
+      this._form.schema = schema;
     }
   }
 }
