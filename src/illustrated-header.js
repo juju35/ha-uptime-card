@@ -33,6 +33,8 @@ export const BANNER_STYLE = `
   /* The rack stands on the strip (its feet on the concrete). */
   .banner .bart { position: absolute; right: 10px; bottom: 7px; height: 62px; }
   .banner.has-zoom .bart { right: 38px; }
+  /* The room steps aside with its rack, whose detail button takes the corner. */
+  .banner.has-zoom .scene { right: 28px; }
   .banner .bart .picture { width: auto; height: 62px; aspect-ratio: 120 / 140; }
   .banner .bart .picture img { width: 100%; height: 100%; max-height: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
   /* The mini card's detail button: a frosted round button in the banner's top-right corner. */

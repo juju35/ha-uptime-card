@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 - 2026-12-22
+
+### Fixes
+- Mini card: the control room steps aside with its rack, which no longer hides the screen showing the overall status.
+
 ## 1.4.0 - 2026-12-22
 
 ### Features
