@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 - 2026-12-22
+
+### Features
+- The illustrated header moves from a bare server room to a control room: a wall of screens whose traces beat while the services answer, two operators at their desk. One screen follows the overall status (flat red trace when a service is down, three amber dots while pending, blue in maintenance, grey when unknown). The rack keeps its drawing and all its animations.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.3.6 - 2026-12-10
 
 ### Fixes
