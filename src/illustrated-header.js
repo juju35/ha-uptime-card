@@ -1,29 +1,6 @@
 // ---------------------------------------------------------------------------
-// Illustrated header ("banner"): the rack in a server room
+// Illustrated header ("banner"): the rack in a control room
 // ---------------------------------------------------------------------------
-import { STATUS_CLASS } from "./statuses.js";
-import { STATE_COLORS } from "./picture.js";
-
-// The server room, a 200 × 80 picture drawn at the banner's right over a 10 px concrete floor strip: a cable tray
-// along the ceiling, a network cable running down into a small switch whose lights follow the overall status. The
-// rack (rackSvg, with its own animations) stands on the strip at the right. `uid` keeps the ids of each card apart.
-export const sceneSvg = (status, night, uid) => {
-  const cls = STATUS_CLASS[status] || "idle";
-  const led = cls === "ok" ? "#43c463" : STATE_COLORS[cls];
-  const live = status !== "down" && status !== "unknown";
-  const wall = night ? ["#232a36", "#2e3746", "#3a4456", "#2e3746", "#455066"] : ["#e7eaee", "#d6dbe1", "#c4cbd3", "#ffffff", "#c4cbd3"];
-  const lines = [20, 40, 60].map((y) => `<line x1="0" y1="${y}" x2="200" y2="${y}"/>`).join("");
-  return `<svg class="scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="uc-cable-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${live ? "#2f80ed" : wall[4]}"/><stop offset="1" stop-color="${live ? "#5c9df2" : wall[4]}"/></linearGradient></defs>
-    <rect width="200" height="80" fill="${wall[0]}"/><g stroke="${wall[1]}" stroke-width=".8">${lines}</g>
-    <path d="M0 8 H200" stroke="${wall[2]}" stroke-width="3"/>
-    <path class="${live ? "uc-flow" : ""}" d="M10 8 V40" stroke="url(#uc-cable-${uid})" stroke-width="1.6" fill="none"${live ? "" : ' stroke-dasharray="3 4"'}/>
-    <rect x="18" y="20" width="22" height="16" rx="2" fill="${wall[3]}" stroke="${wall[4]}"/>
-    <circle class="${status === "down" || status === "pending" ? "uc-alarm" : live ? "uc-blink" : ""}" cx="24" cy="28" r="1.4" fill="${led}"/>
-    <circle class="${live ? "uc-blink" : ""}" cx="29" cy="28" r="1.4" fill="${status === "down" ? "#43c463" : led}" style="animation-delay:.4s"/>
-    <circle class="${live ? "uc-blink" : ""}" cx="34" cy="28" r="1.4" fill="${led}" style="animation-delay:.8s" opacity=".7"/></svg>`;
-};
-
 // Night picture: forced by illustration_theme, else Home Assistant's dark theme alone (a light theme keeps the day
 // picture after sunset).
 export const isNight = (hass, config) => {
@@ -37,10 +14,10 @@ export const isNight = (hass, config) => {
 // a service down in red, maintenance in blue, nothing known in neutral grey.
 export const BANNER_STYLE = `
   .banner { position: relative; height: 90px; overflow: hidden; flex: none; --sky-text: #0d2a45; --sky-muted: #3b5b78;
-            color: var(--sky-text); background: #e7eaee; }
-  .banner.night { --sky-text: #fff; --sky-muted: rgba(255,255,255,.78); background: #232a36; }
-  .banner .scene { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(200px, 62%);
-                   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+            color: var(--sky-text); background: linear-gradient(#9fabb7, #9fabb7) 0 0 / 100% 4px no-repeat, linear-gradient(#e6ebf1, #cbd5e0); }
+  .banner.night { --sky-text: #fff; --sky-muted: rgba(255,255,255,.78); background: linear-gradient(#46525f, #46525f) 0 0 / 100% 4px no-repeat, linear-gradient(#1e2733, #2a3644); }
+  .banner .scene { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(230px, 71.3%);
+                   -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
   /* The floor: a 10 px concrete strip, edge to edge. */
   .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #9aa1a9; box-shadow: inset 0 2px 0 #b5bbc2; }
   .banner.night .ground { background: #2c323b; box-shadow: inset 0 2px 0 #3a4250; }
@@ -80,6 +57,7 @@ export const BANNER_STYLE = `
   .uc-flow { stroke-dasharray: 3 4; animation: uc-flow 1s linear infinite; }
   .uc-blink { animation: uc-blink 1.2s steps(2, jump-none) infinite; }
   .uc-alarm { animation: uc-breathe .8s ease-in-out infinite; }
+  .uc-wait { animation: uc-breathe 1.2s ease-in-out infinite; }
   @keyframes uc-flow { to { stroke-dashoffset: -14; } }
   @keyframes uc-blink { 50% { opacity: .2; } }
   /* Narrow card: no room for the room beside the text, the rack stays. */

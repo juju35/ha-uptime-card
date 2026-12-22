@@ -6,6 +6,7 @@ import "./core.js";
 import "./helpers.js";
 import "./statuses.js";
 import "./picture.js";
+import "./scene.js";
 import "./illustrated-header.js";
 import "./discovery.js";
 import "./history.js";

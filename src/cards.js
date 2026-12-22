@@ -5,7 +5,8 @@ import { ICONS, SOURCES, SOURCE_ORDER } from "./core.js";
 import { ago, esc, fmtDuration, fmtDurationHM, fmtLatency, fmtPct, fmtUnit, intlLocale, num, svgIcon, t, valid } from "./helpers.js";
 import { STATUS_CLASS, statusFromState } from "./statuses.js";
 import { rackSvg, svgUri } from "./picture.js";
-import { BANNER_STYLE, isNight, sceneSvg } from "./illustrated-header.js";
+import { BANNER_STYLE, isNight } from "./illustrated-header.js";
+import { fitScene, sceneSvg } from "./scene.js";
 import { deviceName, discover, hostFor, servicesFor } from "./discovery.js";
 import { HISTORY_TTL, PERIODS, PERIODS_SHOWN, buckets, firstDayOfWeek, historyWindow, segments, toTimeline, upPeriods, uptimeShare } from "./history.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE } from "./styles.js";
@@ -308,6 +309,7 @@ export class UptimeBase extends HTMLElement {
       }
       if (cut || out) t.classList.replace("below", "dotonly");
     }
+    fitScene(this.shadowRoot, ".titles :is(.name, .sub, .chip)", 0.46);
   }
 
   _t(key, vars) {
