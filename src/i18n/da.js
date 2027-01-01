@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Skifter minikortet til den fulde liste og tilbage",
   language: "Sprog",
   lang_auto: "Automatisk (Home Assistants sprog)",
+  animations: "Animationer",
   illustration: "Illustration",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatisk (følger temaet)",

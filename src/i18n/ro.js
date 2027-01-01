@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Comută mini cardul la lista completă și înapoi",
   language: "Limbă",
   lang_auto: "Automat (limba Home Assistant)",
+  animations: "Animații",
   illustration: "Ilustrație",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

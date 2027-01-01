@@ -687,7 +687,7 @@ export class UptimeBase extends HTMLElement {
     const target = views.find((v) => v.status === overall && overall !== "up") || null;
     const label = esc(this._config.title || this._t("title"));
     const attrs = target ? ` clickable" role="button" tabindex="0" data-entity="${esc(target.entity)}` : `" role="img`;
-    return `<div class="picture${attrs}" aria-label="${label}"><img src="${svgUri(rackSvg(overall))}" alt=""></div>`;
+    return `<div class="picture${attrs}" aria-label="${label}"><img src="${svgUri(rackSvg(overall), this._config.animations === false)}" alt=""></div>`;
   }
 
   _certLabel(cert) {

@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Passa dalla mini scheda all'elenco completo e viceversa",
   language: "Lingua",
   lang_auto: "Automatica (lingua di Home Assistant)",
+  animations: "Animazioni",
   illustration: "Illustrazione",
   illustration_theme: "Tema dell'illustrazione",
   theme_auto: "Automatico (segue il tema)",

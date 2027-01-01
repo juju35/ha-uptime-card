@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Schakelt de minikaart naar de volledige lijst en terug",
   language: "Taal",
   lang_auto: "Automatisch (taal van Home Assistant)",
+  animations: "Animaties",
   illustration: "Illustratie",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch (volgt het thema)",

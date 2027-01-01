@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Cambia la minitarjeta a la lista completa y viceversa",
   language: "Idioma",
   lang_auto: "Automático (idioma de Home Assistant)",
+  animations: "Animaciones",
   illustration: "Ilustración",
   illustration_theme: "Tema de la ilustración",
   theme_auto: "Automático (sigue el tema)",

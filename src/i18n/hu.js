@@ -58,6 +58,7 @@ export default {
   zoom_helper: "A mini kártyát a teljes listára váltja és vissza",
   language: "Nyelv",
   lang_auto: "Automatikus (a Home Assistant nyelve)",
+  animations: "Animációk",
   illustration: "Illusztráció",
   illustration_theme: "Illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

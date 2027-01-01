@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Pārslēdz mini kartīti uz pilno sarakstu un atpakaļ",
   language: "Valoda",
   lang_auto: "Automātiski (Home Assistant valoda)",
+  animations: "Animācijas",
   illustration: "Ilustrācija",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (seko tēmai)",

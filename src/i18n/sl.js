@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Preklopi mini kartico na celoten seznam in nazaj",
   language: "Jezik",
   lang_auto: "Samodejno (jezik Home Assistanta)",
+  animations: "Animacije",
   illustration: "Ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",

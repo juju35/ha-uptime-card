@@ -72,4 +72,5 @@ export const rackSvg = (status = "up") => {
     ${badge}</svg>`;
 };
 
-export const svgUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
+// `still`: without the animations (`animations: false`), which a card's styles cannot stop inside an image.
+export const svgUri = (svg, still) => `data:image/svg+xml,${encodeURIComponent(still ? svg.replace(/<\/svg>\s*$/, "<style>* { animation: none !important; }</style></svg>") : svg)}`;

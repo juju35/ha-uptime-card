@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Przełącza mini kartę na pełną listę i z powrotem",
   language: "Język",
   lang_auto: "Automatyczny (język Home Assistant)",
+  animations: "Animacje",
   illustration: "Ilustracja",
   illustration_theme: "Motyw ilustracji",
   theme_auto: "Automatycznie (według motywu)",
