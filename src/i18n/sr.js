@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Пребацује мини картицу на целу листу и назад",
   language: "Језик",
   lang_auto: "Аутоматски (језик Home Assistant-а)",
+  animations: "Анимације",
   illustration: "Илустрација",
   illustration_theme: "Тема илустрације",
   theme_auto: "Аутоматски (прати тему)",

@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Εναλλάσσει τη μίνι κάρτα στην πλήρη λίστα και πίσω",
   language: "Γλώσσα",
   lang_auto: "Αυτόματη (γλώσσα του Home Assistant)",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

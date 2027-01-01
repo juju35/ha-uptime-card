@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Alterna o minicartão para a lista completa e vice-versa",
   language: "Idioma",
   lang_auto: "Automático (idioma do Home Assistant)",
+  animations: "Animações",
   illustration: "Ilustração",
   illustration_theme: "Tema da ilustração",
   theme_auto: "Automático (segue o tema)",

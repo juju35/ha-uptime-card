@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Přepíná mini kartu na celý seznam a zpět",
   language: "Jazyk",
   lang_auto: "Automaticky (jazyk Home Assistant)",
+  animations: "Animace",
   illustration: "Ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",

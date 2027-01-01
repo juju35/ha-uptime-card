@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Prebacuje mini karticu na celu listu i nazad",
   language: "Jezik",
   lang_auto: "Automatski (jezik Home Assistant-a)",
+  animations: "Animacije",
   illustration: "Ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Automatski (prati temu)",

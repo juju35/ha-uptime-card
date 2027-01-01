@@ -58,6 +58,7 @@ export default {
   zoom_helper: "Переключает мини-карточку на полный список и обратно",
   language: "Язык",
   lang_auto: "Автоматически (язык Home Assistant)",
+  animations: "Анимации",
   illustration: "Иллюстрация",
   illustration_theme: "Тема иллюстрации",
   theme_auto: "Автоматически (по теме)",
